@@ -1,0 +1,623 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+<!-- 2026-12-11 Fri 20:36 -->
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Entmorph: Scene Editor AI Walkthrough</title>
+<meta name="generator" content="Org Mode" />
+<style type="text/css">
+  #content { max-width: 60em; margin: auto; }
+  .title  { text-align: center;
+             margin-bottom: .2em; }
+  .subtitle { text-align: center;
+              font-size: medium;
+              font-weight: bold;
+              margin-top:0; }
+  .todo   { font-family: monospace; color: red; }
+  .done   { font-family: monospace; color: green; }
+  .priority { font-family: monospace; color: orange; }
+  .tag    { background-color: #eee; font-family: monospace;
+            padding: 2px; font-size: 80%; font-weight: normal; }
+  .timestamp { color: #bebebe; }
+  .timestamp-kwd { color: #5f9ea0; }
+  .org-right  { margin-left: auto; margin-right: 0px;  text-align: right; }
+  .org-left   { margin-left: 0px;  margin-right: auto; text-align: left; }
+  .org-center { margin-left: auto; margin-right: auto; text-align: center; }
+  .underline { text-decoration: underline; }
+  #postamble p, #preamble p { font-size: 90%; margin: .2em; }
+  p.verse { margin-left: 3%; }
+  pre {
+    border: 1px solid #e6e6e6;
+    border-radius: 3px;
+    background-color: #f2f2f2;
+    padding: 8pt;
+    font-family: monospace;
+    overflow: auto;
+    margin: 1.2em;
+  }
+  pre.src {
+    position: relative;
+    overflow: auto;
+  }
+  pre.src:before {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: 12px;
+    padding: 3px;
+    color: #555;
+    background-color: #f2f2f299;
+  }
+  pre.src:hover:before { display: inline; margin-top: 14px;}
+  /* Languages per Org manual */
+  pre.src-asymptote:before { content: 'Asymptote'; }
+  pre.src-awk:before { content: 'Awk'; }
+  pre.src-authinfo::before { content: 'Authinfo'; }
+  pre.src-C:before { content: 'C'; }
+  /* pre.src-C++ doesn't work in CSS */
+  pre.src-clojure:before { content: 'Clojure'; }
+  pre.src-css:before { content: 'CSS'; }
+  pre.src-D:before { content: 'D'; }
+  pre.src-ditaa:before { content: 'ditaa'; }
+  pre.src-dot:before { content: 'Graphviz'; }
+  pre.src-calc:before { content: 'Emacs Calc'; }
+  pre.src-emacs-lisp:before { content: 'Emacs Lisp'; }
+  pre.src-fortran:before { content: 'Fortran'; }
+  pre.src-gnuplot:before { content: 'gnuplot'; }
+  pre.src-haskell:before { content: 'Haskell'; }
+  pre.src-hledger:before { content: 'hledger'; }
+  pre.src-java:before { content: 'Java'; }
+  pre.src-js:before { content: 'Javascript'; }
+  pre.src-latex:before { content: 'LaTeX'; }
+  pre.src-ledger:before { content: 'Ledger'; }
+  pre.src-lisp:before { content: 'Lisp'; }
+  pre.src-lilypond:before { content: 'Lilypond'; }
+  pre.src-lua:before { content: 'Lua'; }
+  pre.src-matlab:before { content: 'MATLAB'; }
+  pre.src-mscgen:before { content: 'Mscgen'; }
+  pre.src-ocaml:before { content: 'Objective Caml'; }
+  pre.src-octave:before { content: 'Octave'; }
+  pre.src-org:before { content: 'Org mode'; }
+  pre.src-oz:before { content: 'OZ'; }
+  pre.src-plantuml:before { content: 'Plantuml'; }
+  pre.src-processing:before { content: 'Processing.js'; }
+  pre.src-python:before { content: 'Python'; }
+  pre.src-R:before { content: 'R'; }
+  pre.src-ruby:before { content: 'Ruby'; }
+  pre.src-sass:before { content: 'Sass'; }
+  pre.src-scheme:before { content: 'Scheme'; }
+  pre.src-screen:before { content: 'Gnu Screen'; }
+  pre.src-sed:before { content: 'Sed'; }
+  pre.src-sh:before { content: 'shell'; }
+  pre.src-sql:before { content: 'SQL'; }
+  pre.src-sqlite:before { content: 'SQLite'; }
+  /* additional languages in org.el's org-babel-load-languages alist */
+  pre.src-forth:before { content: 'Forth'; }
+  pre.src-io:before { content: 'IO'; }
+  pre.src-J:before { content: 'J'; }
+  pre.src-makefile:before { content: 'Makefile'; }
+  pre.src-maxima:before { content: 'Maxima'; }
+  pre.src-perl:before { content: 'Perl'; }
+  pre.src-picolisp:before { content: 'Pico Lisp'; }
+  pre.src-scala:before { content: 'Scala'; }
+  pre.src-shell:before { content: 'Shell Script'; }
+  pre.src-ebnf2ps:before { content: 'ebfn2ps'; }
+  /* additional language identifiers per "defun org-babel-execute"
+       in ob-*.el */
+  pre.src-cpp:before  { content: 'C++'; }
+  pre.src-abc:before  { content: 'ABC'; }
+  pre.src-coq:before  { content: 'Coq'; }
+  pre.src-groovy:before  { content: 'Groovy'; }
+  /* additional language identifiers from org-babel-shell-names in
+     ob-shell.el: ob-shell is the only babel language using a lambda to put
+     the execution function name together. */
+  pre.src-bash:before  { content: 'bash'; }
+  pre.src-csh:before  { content: 'csh'; }
+  pre.src-ash:before  { content: 'ash'; }
+  pre.src-dash:before  { content: 'dash'; }
+  pre.src-ksh:before  { content: 'ksh'; }
+  pre.src-mksh:before  { content: 'mksh'; }
+  pre.src-posh:before  { content: 'posh'; }
+  /* Additional Emacs modes also supported by the LaTeX listings package */
+  pre.src-ada:before { content: 'Ada'; }
+  pre.src-asm:before { content: 'Assembler'; }
+  pre.src-caml:before { content: 'Caml'; }
+  pre.src-delphi:before { content: 'Delphi'; }
+  pre.src-html:before { content: 'HTML'; }
+  pre.src-idl:before { content: 'IDL'; }
+  pre.src-mercury:before { content: 'Mercury'; }
+  pre.src-metapost:before { content: 'MetaPost'; }
+  pre.src-modula-2:before { content: 'Modula-2'; }
+  pre.src-pascal:before { content: 'Pascal'; }
+  pre.src-ps:before { content: 'PostScript'; }
+  pre.src-prolog:before { content: 'Prolog'; }
+  pre.src-simula:before { content: 'Simula'; }
+  pre.src-tcl:before { content: 'tcl'; }
+  pre.src-tex:before { content: 'TeX'; }
+  pre.src-plain-tex:before { content: 'Plain TeX'; }
+  pre.src-verilog:before { content: 'Verilog'; }
+  pre.src-vhdl:before { content: 'VHDL'; }
+  pre.src-xml:before { content: 'XML'; }
+  pre.src-nxml:before { content: 'XML'; }
+  /* add a generic configuration mode; LaTeX export needs an additional
+     (add-to-list 'org-latex-listings-langs '(conf " ")) in .emacs */
+  pre.src-conf:before { content: 'Configuration File'; }
+
+  table { border-collapse:collapse; }
+  caption.t-above { caption-side: top; }
+  caption.t-bottom { caption-side: bottom; }
+  td, th { vertical-align:top;  }
+  th.org-right  { text-align: center;  }
+  th.org-left   { text-align: center;   }
+  th.org-center { text-align: center; }
+  td.org-right  { text-align: right;  }
+  td.org-left   { text-align: left;   }
+  td.org-center { text-align: center; }
+  dt { font-weight: bold; }
+  .footpara { display: inline; }
+  .footdef  { margin-bottom: 1em; }
+  .figure { padding: 1em; }
+  .figure p { text-align: center; }
+  .equation-container {
+    display: table;
+    text-align: center;
+    width: 100%;
+  }
+  .equation {
+    vertical-align: middle;
+  }
+  .equation-label {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
+  }
+  .inlinetask {
+    padding: 10px;
+    border: 2px solid gray;
+    margin: 10px;
+    background: #ffffcc;
+  }
+  #org-div-home-and-up
+   { text-align: right; font-size: 70%; white-space: nowrap; }
+  textarea { overflow-x: auto; }
+  .linenr { font-size: smaller }
+  .code-highlighted { background-color: #ffff00; }
+  .org-info-js_info-navigation { border-style: none; }
+  #org-info-js_console-label
+    { font-size: 10px; font-weight: bold; white-space: nowrap; }
+  .org-info-js_search-highlight
+    { background-color: #ffff00; color: #000000; font-weight: bold; }
+  .org-svg { }
+</style>
+<link href="/css/style.css" rel="stylesheet" type="text/css"></link>
+<style>body{font-size: 30px;}code{background:#efefef;padding: 4px;border-radius:5px;}ul{list-style-type:circle;}</style>
+</head>
+<body>
+<div id="content" class="content">
+<h1 class="title">Entmorph: Scene Editor AI Walkthrough</h1>
+<div id="table-of-contents" role="doc-toc">
+<h2>Table of Contents</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org577fbbe">1. Pre-requisites</a></li>
+<li><a href="#org8f7f718">2. Introduction</a></li>
+<li><a href="#org53ef4a9">3. Start</a></li>
+<li><a href="#org69de1b3">4. AI Prompt</a></li>
+<li><a href="#orgde99c3b">5. Disclaimer</a></li>
+<li><a href="#org7b999a7">6. Enter LLM API Key</a></li>
+<li><a href="#org4d75614">7. Prompt</a></li>
+<li><a href="#org9905dfc">8. Check AI Dashboard</a></li>
+<li><a href="#org600beca">9. Submit Prompt</a></li>
+<li><a href="#org7b08b2c">10. Dashboard</a></li>
+<li><a href="#org125b802">11. Prompt Caching</a></li>
+<li><a href="#org7491f5f">12. Scene Editor</a></li>
+<li><a href="#org8654c80">13. Preview, Accept, Reject buttons</a></li>
+<li><a href="#org6d9ee1e">14. Remarks</a></li>
+</ul>
+</div>
+</div>
+<p>
+<a href="./index.html">Index</a>
+<a id="orgfa21063"></a>
+</p>
+<div id="outline-container-org577fbbe" class="outline-2">
+<h2 id="org577fbbe"><span class="section-number-2">1.</span> Pre-requisites</h2>
+<div class="outline-text-2" id="text-1">
+<ul class="org-ul">
+<li>Create all the prompts upfront</li>
+<li>Copy API key into system clipboard</li>
+<li>Open following tabs in browser
+<ul class="org-ul">
+<li><a href="https://entmorph.com">https://entmorph.com</a></li>
+<li><a href="https://platform.claude.com/dashboard">https://platform.claude.com/dashboard</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></li>
+</ul></li>
+<li>DON'T put into fullscreen just yet</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8f7f718" class="outline-2">
+<h2 id="org8f7f718"><span class="section-number-2">2.</span> Introduction</h2>
+<div class="outline-text-2" id="text-2">
+<p>
+<a href="#orgfa21063">Top</a>
+</p>
+<ul class="org-ul">
+<li>Hi, I'm Ali Hussein, creator of Entmorph,
+<ul class="org-ul">
+<li>and in this video I'm going to walk you through
+<ul class="org-ul">
+<li>how you can use the Entmorph Scene Editor's AI capabilities</li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org53ef4a9" class="outline-2">
+<h2 id="org53ef4a9"><span class="section-number-2">3.</span> Start</h2>
+<div class="outline-text-2" id="text-3">
+<ul class="org-ul">
+<li>I've already logged into my Entmorph account</li>
+<li>so from my Home screen
+<ul class="org-ul">
+<li>I'll select the Scene App Builder app</li>
+<li>I'll create a new Scene,
+<ul class="org-ul">
+<li>call it: Adventures in AI</li>
+<li>and click Create to create it</li>
+</ul></li>
+</ul></li>
+<li>This brings up a new Scene Editor project</li>
+<li>Now I explain how to build things using the Scene Editor in other videos,
+<ul class="org-ul">
+<li>so here I'll focus purely on how to use the AI Prompt screen</li>
+</ul></li>
+<li>But first, let me prove this a completely empty scene by going to:
+<ul class="org-ul">
+<li>Animation Editor (scroll down, empty track)</li>
+<li>Preview - completly empty</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org69de1b3" class="outline-2">
+<h2 id="org69de1b3"><span class="section-number-2">4.</span> AI Prompt</h2>
+<div class="outline-text-2" id="text-4">
+<ul class="org-ul">
+<li>Now I'll click on the Ai Prompt tab;</li>
+<li>So a number of things before we get started,
+<ul class="org-ul">
+<li>and these are all provided in the overview on this screen for you;</li>
+</ul></li>
+<li>First, since Entmorph is completely self-financed,
+<ul class="org-ul">
+<li>this means sadly we're not able to offer free AI credits for you to try it out like some other sites do;</li>
+</ul></li>
+<li>However,
+<ul class="org-ul">
+<li>what we do offer is the ability for you to use your own API key</li>
+<li>which you can generate from an AI provider;</li>
+</ul></li>
+<li>Currently we support Anthropic Claude,
+<ul class="org-ul">
+<li>but hopefully by the time you watch this we'll accept API keys from all major providers (Google, OpenAI and so on);</li>
+</ul></li>
+<li>The most important thing to be aware of is that when you provide us with your API key,
+<ul class="org-ul">
+<li>we DON'T STORE it anywhere on our servers;</li>
+</ul></li>
+<li>Whenever you submit an AI prompt,
+<ul class="org-ul">
+<li>it gets passed directly the the AI provider together with your API key;</li>
+</ul></li>
+<li>This means that each time you load a project,
+<ul class="org-ul">
+<li>you'll have to enter your API key in again;</li>
+</ul></li>
+<li>One thing I would recommend is that when you generate your API key,
+<ul class="org-ul">
+<li>to set limitations on it, including a maximum spend;</li>
+</ul></li>
+<li>No matter how secure our systems are,
+<ul class="org-ul">
+<li>there is always the possibility that your API key might become compromised,</li>
+<li>so it's better to take all necessary precautions upfront</li>
+</ul></li>
+<li>Also, and I don't mind saying this: DO NOT TRUST ME!
+<ul class="org-ul">
+<li>You're probably thinking,
+<ul class="org-ul">
+<li>"he sounds like a really nice guy"</li>
+<li>While this is of course true, you don't really know this for sure</li>
+<li>so you should take all precautions</li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgde99c3b" class="outline-2">
+<h2 id="orgde99c3b"><span class="section-number-2">5.</span> Disclaimer</h2>
+<div class="outline-text-2" id="text-5">
+<ul class="org-ul">
+<li>Now let's go to the Disclaimer screen</li>
+<li>This is all fairly standard legalize,
+<ul class="org-ul">
+<li>so please do read it to make sure you fully understand and comply with our terms of service</li>
+<li>and click on the checkbox at the bottom to show that you accept them</li>
+<li>then click on Enter LLM API Key at the bottom</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7b999a7" class="outline-2">
+<h2 id="org7b999a7"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
+<div class="outline-text-2" id="text-6">
+<ul class="org-ul">
+<li>As I said, we only support Anthropic/Claude at the moment,
+<ul class="org-ul">
+<li>but do check this dropdown as we will be adding more providers in the future;</li>
+</ul></li>
+<li>Just before I started recording this video,
+<ul class="org-ul">
+<li>I copied my Anthropic API key into the system clipboard,</li>
+<li>so now I'll just [RMB] Paste it into the API key textbox, like this</li>
+</ul></li>
+<li>Then I'll click on "Goto Prompt"</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4d75614" class="outline-2">
+<h2 id="org4d75614"><span class="section-number-2">7.</span> Prompt</h2>
+<div class="outline-text-2" id="text-7">
+<ul class="org-ul">
+<li>Finally we've arrived at the Prompt;</li>
+<li>The Entmorph Scene Editor allows you to create:
+<ul class="org-ul">
+<li>interactive diagrams</li>
+<li>animations</li>
+<li>and UI controls to adjust what you've created</li>
+</ul></li>
+<li>So let's start with something straightforward to demonstrate this:</li>
+<li>I'll enter a prompt I prepared earlier:
+<ul class="org-ul">
+<li>I'll read out the main points</li>
+<li>PROMPT 1 (four circles at corners of rectangle)</li>
+</ul></li>
+<li>Underneath the prompt is a dropdown menu which lets us select a model;
+<ul class="org-ul">
+<li>I'll leave the default as it is for now and we can come back to this later;</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9905dfc" class="outline-2">
+<h2 id="org9905dfc"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
+<div class="outline-text-2" id="text-8">
+<ul class="org-ul">
+<li>Just before we continue, I want to show you the Claude Console on Anthropic's website,
+<ul class="org-ul">
+<li>which is located at <a href="https://platform.claude.com/dashboard">https://platform.claude.com/dashboard</a></li>
+<li>and this tells me how much credit I have remaining on my account,
+<ul class="org-ul">
+<li>amongst other things;</li>
+</ul></li>
+<li>All AI providers have something similar;</li>
+<li>I recommend you get into the habit of checking this screen each time you send a prompt,</li>
+<li>to better understand how much you're spending as you go along;</li>
+<li>Note the current amount is: $N</li>
+<li>We'll come back to it in a minute;</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org600beca" class="outline-2">
+<h2 id="org600beca"><span class="section-number-2">9.</span> Submit Prompt</h2>
+<div class="outline-text-2" id="text-9">
+<ul class="org-ul">
+<li>I'll go back to the Scene Editor
+<ul class="org-ul">
+<li>and now I can press Submit to send the prompt to the AI</li>
+<li>You can see a Response Time counter has appeared below;</li>
+<li>What I'm going to do throughout this video each time I send a prompt to the AI is
+<ul class="org-ul">
+<li>if it takes more than a few seconds,</li>
+<li>I'll cut the waiting time from the video</li>
+<li>and just read out how long the AI took to respond to the prompt;</li>
+</ul></li>
+</ul></li>
+<li>RESPONSE:
+<ul class="org-ul">
+<li>So for this prompt, the AI took <code>N</code> seconds to respond;</li>
+</ul></li>
+<li>And you'll notice the following changes:
+<ul class="org-ul">
+<li>the canvas on the right has been updated with what <i>looks</i> like what I requested in the prompt, which is a good start;</li>
+<li>and in the area underneath the prompt,
+<ul class="org-ul">
+<li>a number of buttons have appeared which we'll come back to in a minute;</li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7b08b2c" class="outline-2">
+<h2 id="org7b08b2c"><span class="section-number-2">10.</span> Dashboard</h2>
+<div class="outline-text-2" id="text-10">
+<ul class="org-ul">
+<li>Again let's switch to the Claude Console,
+<ul class="org-ul">
+<li>I'll just hit Refresh to make sure</li>
+<li>And you can see now the amount is $N, so it's gone down by $1C</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org125b802" class="outline-2">
+<h2 id="org125b802"><span class="section-number-2">11.</span> Prompt Caching</h2>
+<div class="outline-text-2" id="text-11">
+<ul class="org-ul">
+<li>Because Entmorph uses an AI feature called <code>prompt caching</code>, your first request in any 5 minute period should cost around 10 times as much as all requests after that;
+<ul class="org-ul">
+<li>and as long as you keep sending prompts to the AI within 5 minutes, all subsequent requests should be a lot cheaper</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org7491f5f" class="outline-2">
+<h2 id="org7491f5f"><span class="section-number-2">12.</span> Scene Editor</h2>
+<div class="outline-text-2" id="text-12">
+<ul class="org-ul">
+<li>Now I'll switch back to the Scene Editor;
+<ul class="org-ul">
+<li>While it looks like it's worked, if you recall,
+<ul class="org-ul">
+<li>I asked for certain relationships to be included,</li>
+<li>so let's see if the AI understood my request;</li>
+</ul></li>
+<li>I'll start by selecting the rectangle;
+<ul class="org-ul">
+<li>If I drag any of the handles,</li>
+<li>we can see that the circles always stay fixed to the corners</li>
+<li>So that requirement has been met.</li>
+</ul></li>
+<li>If I now select the top-left circle and update its radius,
+<ul class="org-ul">
+<li>the three remaining circles' radii do indeed update accordingly</li>
+<li>So my other requirement has also been met.</li>
+</ul></li>
+<li>The colors all look muted, which is nice,
+<ul class="org-ul">
+<li>and the line thickness of all shapes appears to be 10px.</li>
+</ul></li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8654c80" class="outline-2">
+<h2 id="org8654c80"><span class="section-number-2">13.</span> Preview, Accept, Reject buttons</h2>
+<div class="outline-text-2" id="text-13">
+<ul class="org-ul">
+<li>So now I have a number of options;</li>
+<li>Below the prompt textbox,
+<ul class="org-ul">
+<li>a number of buttons appeared with the AI response:
+<ul class="org-ul">
+<li>Preview</li>
+<li>Accept</li>
+<li>Reject</li>
+<li>and Undo Changes</li>
+</ul></li>
+</ul></li>
+<li>Undo Changes just resets the editor to the original AI response</li>
+<li>I'll show you Preview in the next example;</li>
+<li>Accept obviously accepts the AI response</li>
+<li>For now I'll click on Reject,
+<ul class="org-ul">
+<li>since I want to show you a different example;</li>
+</ul></li>
+</ul>
+
+
+<ul class="org-ul">
+<li>Reject obviously rejects</li>
+<li>Now I'll click on Accept
+<ul class="org-ul">
+<li>and that clears the prompt and accepts the changes</li>
+</ul></li>
+<li>If I wasn't happy,
+<ul class="org-ul">
+<li>I could have clicked on Reject,</li>
+<li>and that would have cleared everything</li>
+</ul></li>
+<li>Now if I click on the History tab here
+<ul class="org-ul">
+<li>we see my original prompt has been saved,</li>
+<li>together with a set of Update Commands</li>
+<li>which show exactly what the AI came back with</li>
+<li>So it's created 5 objects, a rectangle and four circles</li>
+<li>But it's also created seven <code>:follow-attr</code> constraints
+<ul class="org-ul">
+<li>the first four connect each circle to the rectangle</li>
+<li>and the remaining three connect each of the circles' radii to the radius of the top-left circle</li>
+</ul></li>
+</ul></li>
+<li>We can see this in more detail if I click on Scene
+<ul class="org-ul">
+<li>then select for example the top-right circle in the editor</li>
+<li>and click on the Constraints tab in the object properties</li>
+<li>and you can see there are two constraints [highlight each in turn]:
+<ul class="org-ul">
+<li>circle-tr.center = rect.top-right; the first one sets the center of the circle to the top right of the rectangle</li>
+<li>and the second one sets the radius of the circle to the radius of the top-left circle;</li>
+</ul></li>
+</ul></li>
+<li>So without even using the word constraint anywhere in my prompt,
+<ul class="org-ul">
+<li>the AI still worked out from my requirements that it need to create a set of constraints</li>
+</ul></li>
+
+<li>TODO: talk about different models, Haiku vs Sonnet
+<ul class="org-ul">
+<li>Source: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></li>
+<li>If we look at the pricing page for Anthropic (on most AI Providers have similar price models at similar price points), we can see there are four main families of model:
+<ul class="org-ul">
+<li>Fable</li>
+<li>Opus</li>
+<li>Sonnet</li>
+<li>and Haiku</li>
+</ul></li>
+<li>When I first started building the AI component for the Scene editor,
+<ul class="org-ul">
+<li>an earlier version of Sonnet was the best available model,</li>
+<li>and this and the latest version of Opus at the time were the only models I could get to work with the scene editor;</li>
+</ul></li>
+<li>Both of these models have much higher versions now, so they should in theory be even more powerful than the versions I was developing with at the start;</li>
+<li>The one thing I couldn't do at the time was get Haiku to work very well with the scene Editor;</li>
+<li>There's no need to use the latest and greatest Anthropic models</li>
+<li>In fact, I strongly recommend you stick with Haiku as your default,
+<ul class="org-ul">
+<li>and only if it fails consistently (try it a couple of times)</li>
+<li>then move on to using Sonnet</li>
+<li>Remember: Sonnet costs 20 times the price of Haiku!</li>
+</ul></li>
+</ul></li>
+<li>Preview</li>
+<li>Reject gets rid of it if you're unhappy with it, which I'm not here;</li>
+<li>Undo Changes
+<ul class="org-ul">
+<li>just resets any changes I made on the canvas to what the AI responded with</li>
+</ul></li>
+<li>So far so good this looks good, so I'll click on Accept;</li>
+<li>OR:
+<ul class="org-ul">
+<li>Let's try a more complex example and see how far we can get;</li>
+</ul></li>
+</ul>
+
+<p>
+anything you can do in the editor you can ask the AI to do for you; so it'll help if you spend a little bit of time getting to know the editor, what you can create, and this will save you a lot of time and of course money when it comes to writing your AI prompts
+</p>
+</div>
+</div>
+<div id="outline-container-org6d9ee1e" class="outline-2">
+<h2 id="org6d9ee1e"><span class="section-number-2">14.</span> Remarks</h2>
+<div class="outline-text-2" id="text-14">
+<ul class="org-ul">
+<li>Prompt Caching - the first hit will cost the most</li>
+<li>Haiku should be the default; only use Sonnet if it doesn't work with Haiku;</li>
+<li>As I said earlier, you could do everything the AI has generated if you become skilled at using the Scene Editor, which I already am because of course I wrote it; but even though I can, it can take me may 5-30 minutes to do create a something; whereas here I've just put in a prompt and come up with a result within a few seconds. This might have taken me a minute, and so far so good we haven't had any hallucinations;</li>
+<li>If you've ever tried to use an app builder which gets an LLM to generate all the code for the app, you'll notice that it usually takes several minutes for the round trip; here it only took us 10seconds</li>
+<li>Entmorph philosophy: if you know how to use the Scene Editor, you can ask the LLM to generate the initial scene, then you can edit it yourself, especially if it is a small change, by going to any of the editors (demo this if possible)</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="postamble" class="status">
+<p class="date">Created: 2026-12-11 Fri 20:36</p>
+<p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
+</div>
+</body>
+</html>
