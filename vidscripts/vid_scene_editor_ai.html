@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-12 Sat 16:45 -->
+<!-- 2026-12-20 Sun 01:12 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Entmorph: Scene Editor AI Walkthrough</title>
@@ -202,37 +202,38 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org60b75bd">1. Pre-requisites</a></li>
-<li><a href="#orgf539ad2">2. Introduction</a></li>
-<li><a href="#orge45f024">3. Start</a></li>
-<li><a href="#orgc62b4ff">4. AI Prompt</a></li>
-<li><a href="#org6228a95">5. Disclaimer</a></li>
-<li><a href="#orgfeacf2d">6. Enter LLM API Key</a></li>
-<li><a href="#orgda5ddc9">7. Prompt 1: rect + circles + anims + UI</a></li>
-<li><a href="#org0af106c">8. Check AI Dashboard</a></li>
-<li><a href="#orgbfb11dd">9. Submit Prompt</a></li>
-<li><a href="#orgfc0061d">10. Dashboard</a></li>
-<li><a href="#org46a5837">11. Scene Editor</a></li>
-<li><a href="#orgde8216f">12. Preview, Accept, Reject buttons</a></li>
-<li><a href="#org51fa9a0">13. Prompt History</a></li>
-<li><a href="#org995e904">14. Scene changes</a></li>
-<li><a href="#org8620613">15. Prompt 2: Single Pulley</a></li>
-<li><a href="#org6c1515d">16. Prompt 3: Multi Pulley</a></li>
-<li><a href="#orgd46c311">17. Prompt 4: With Animations and UI</a></li>
-<li><a href="#orgc1f8583">18. Different Models e.g. Haiku vs Sonnet</a></li>
-<li><a href="#orgb5f873d">19. (LATER)Prompt Caching</a></li>
-<li><a href="#org0374e1f">20. Prompt then Edit</a></li>
-<li><a href="#orgee5ccf1">21. Remarks</a></li>
-<li><a href="#orgc0444fe">22. Deprecated</a></li>
+<li><a href="#orge29b592">1. Pre-requisites</a></li>
+<li><a href="#org3c855d7">2. Introduction</a></li>
+<li><a href="#org2333d48">3. Start</a></li>
+<li><a href="#org3324a23">4. AI Prompt</a></li>
+<li><a href="#org8474513">5. Disclaimer</a></li>
+<li><a href="#org931974c">6. Enter LLM API Key</a></li>
+<li><a href="#orga014314">7. Prompt 1: rect + circles + anims + UI</a></li>
+<li><a href="#orgc6c1b99">8. Check AI Dashboard</a></li>
+<li><a href="#org06fb02e">9. Submit Prompt</a></li>
+<li><a href="#org81407c6">10. Response</a></li>
+<li><a href="#org8b49305">11. Dashboard</a></li>
+<li><a href="#orgf7aec8f">12. Back to Scene Editor: validate response</a></li>
+<li><a href="#org5bdcbc3">13. Preview, Accept, Reject buttons</a></li>
+<li><a href="#org7f3dfba">14. Prompt History</a></li>
+<li><a href="#orge7c744c">15. Scene changes and Editing</a></li>
+<li><a href="#org1e85e0a">16. Prompt 2: Multi Pulley</a></li>
+<li><a href="#org9cba4cf">17. Prompt 3: Graph</a></li>
+<li><a href="#org6de7d62">18. Expert Knowledge</a></li>
+<li><a href="#orga9b8b41">19. End of Prompts</a></li>
+<li><a href="#org48bde3a">20. Different Models e.g. Haiku vs Sonnet</a></li>
+<li><a href="#org8a3f94b">21. Prompt Caching</a></li>
+<li><a href="#org008a1de">22. Entmorph vs Alternatives</a></li>
+<li><a href="#org0259abe">23. Conclusion</a></li>
 </ul>
 </div>
 </div>
 <p>
 <a href="./index.html">Index</a>
-<a id="orgc36226e"></a>
+<a id="orgdc39e75"></a>
 </p>
-<div id="outline-container-org60b75bd" class="outline-2">
-<h2 id="org60b75bd"><span class="section-number-2">1.</span> Pre-requisites</h2>
+<div id="outline-container-orge29b592" class="outline-2">
+<h2 id="orge29b592"><span class="section-number-2">1.</span> Pre-requisites</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Open prompts document in: Wordpad</li>
@@ -247,16 +248,16 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf539ad2" class="outline-2">
-<h2 id="orgf539ad2"><span class="section-number-2">2.</span> Introduction</h2>
+<div id="outline-container-org3c855d7" class="outline-2">
+<h2 id="org3c855d7"><span class="section-number-2">2.</span> Introduction</h2>
 <div class="outline-text-2" id="text-2">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>Hi, I'm Ali Hussein, creator of Entmorph,
 <ul class="org-ul">
-<li>and in this video I'm going to walk you through
+<li>and in this video I'm going to show you
 <ul class="org-ul">
 <li>how to use the AI features of the Entmorph Scene Editor</li>
 </ul></li>
@@ -264,11 +265,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge45f024" class="outline-2">
-<h2 id="orge45f024"><span class="section-number-2">3.</span> Start</h2>
+<div id="outline-container-org2333d48" class="outline-2">
+<h2 id="org2333d48"><span class="section-number-2">3.</span> Start</h2>
 <div class="outline-text-2" id="text-3">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>I've already logged into my Entmorph account</li>
@@ -286,29 +287,21 @@
 <ul class="org-ul">
 <li>so here I'll focus purely on how to use the AI Prompt screen</li>
 </ul></li>
-<li>But first, let me prove this a completely empty scene by going to:
-<ul class="org-ul">
-<li>Animation Editor (scroll down, empty track)</li>
-<li>Preview - completly empty</li>
-</ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc62b4ff" class="outline-2">
-<h2 id="orgc62b4ff"><span class="section-number-2">4.</span> AI Prompt</h2>
+<div id="outline-container-org3324a23" class="outline-2">
+<h2 id="org3324a23"><span class="section-number-2">4.</span> AI Prompt</h2>
 <div class="outline-text-2" id="text-4">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
-<li>Now I'll click on the Ai Prompt tab;</li>
-<li>So a number of things before we get started,
-<ul class="org-ul">
-<li>and these are all provided in the overview on this screen for you;</li>
-</ul></li>
+<li>I'll start by clicking on the Ai Prompt tab;</li>
+<li>So a number of things before we get started;</li>
 <li>First, since Entmorph is completely self-financed,
 <ul class="org-ul">
-<li>this means sadly we're not able to offer our AI capabilities for free for you to try it out,</li>
+<li>this means sadly we're not able to offer our AI capabilities for free for you to try them out,</li>
 <li>like some sites do;</li>
 </ul></li>
 <li>However,
@@ -342,9 +335,12 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org6228a95" class="outline-2">
-<h2 id="org6228a95"><span class="section-number-2">5.</span> Disclaimer</h2>
+<div id="outline-container-org8474513" class="outline-2">
+<h2 id="org8474513"><span class="section-number-2">5.</span> Disclaimer</h2>
 <div class="outline-text-2" id="text-5">
+<p>
+<a href="#orgdc39e75">Top</a>
+</p>
 <ul class="org-ul">
 <li>Now let's go to the Disclaimer screen</li>
 <li>This is all standard legaleez,
@@ -356,11 +352,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfeacf2d" class="outline-2">
-<h2 id="orgfeacf2d"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
+<div id="outline-container-org931974c" class="outline-2">
+<h2 id="org931974c"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
 <div class="outline-text-2" id="text-6">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>On the next page,
@@ -376,11 +372,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgda5ddc9" class="outline-2">
-<h2 id="orgda5ddc9"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
+<div id="outline-container-orga014314" class="outline-2">
+<h2 id="orga014314"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
 <div class="outline-text-2" id="text-7">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now we're finally at the Prompt</li>
@@ -392,9 +388,15 @@
 <li>and UI elements to control any aspect of what you've created</li>
 </ul></li>
 <li>So let's start with something simple to make sure the AI works;</li>
-<li>I'll enter a prompt I prepared earlier:
+<li>[Tab to Prompts doc]</li>
+<li>I'll copy a prompt I prepared earlier:
 <ul class="org-ul">
-<li>I'll read out the main points</li>
+<li>What I'll do is rather than read out the prompt now,
+<ul class="org-ul">
+<li>I'll first submit it,</li>
+<li>then read it out once the response comes back,</li>
+<li>to see how well the Ai has understood my request;</li>
+</ul></li>
 <li>PROMPT 1 (four circles at corners of rectangle)</li>
 </ul></li>
 <li>Underneath the prompt is a dropdown menu which lets us select a model;
@@ -404,56 +406,75 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org0af106c" class="outline-2">
-<h2 id="org0af106c"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
+<div id="outline-container-orgc6c1b99" class="outline-2">
+<h2 id="orgc6c1b99"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
 <div class="outline-text-2" id="text-8">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>Just before I submit the prompt,
 <ul class="org-ul">
 <li>I want to show you the Claude Console on Anthropic's website,</li>
 <li>which is located at <a href="https://platform.claude.com/dashboard">https://platform.claude.com/dashboard</a></li>
-<li>and this tells me how much credit I have remaining on my account,
+</ul></li>
+<li>Amongst other things,
 <ul class="org-ul">
-<li>amongst other things;</li>
+<li>this tells me how much credit I have remaining on my account;</li>
+<li>I start by topping it up by a certain amount of money;
+<ul class="org-ul">
+<li>then as I use the Ai for various tasks,</li>
+<li>the remaining balance goes down by a certain amount,</li>
+<li>depending on how much I used it;</li>
+<li>more on this later;</li>
+</ul></li>
 </ul></li>
 <li>I recommend you get into the habit of checking this screen each time you send a prompt,
 <ul class="org-ul">
 <li>to give you an idea of how much you're spending as you go along;</li>
 </ul></li>
-<li>Note the current amount is: $N</li>
-</ul></li>
+<li>So at the moment I have $N remaining on my account</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbfb11dd" class="outline-2">
-<h2 id="orgbfb11dd"><span class="section-number-2">9.</span> Submit Prompt</h2>
+<div id="outline-container-org06fb02e" class="outline-2">
+<h2 id="org06fb02e"><span class="section-number-2">9.</span> Submit Prompt</h2>
 <div class="outline-text-2" id="text-9">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll go back to the Scene Editor
 <ul class="org-ul">
 <li>and now I'll press Submit to send the prompt to the AI</li>
-<li>You can see a "Waiting for response" counter has appeared below;</li>
+<li>You can see a "Waiting for response" counter has appeared below,
+<ul class="org-ul">
+<li>showing the number of seconds since I pressed Submit;</li>
+</ul></li>
 </ul></li>
 <li>What I'm going to do throughout this video is,
 <ul class="org-ul">
 <li>each time I send a prompt to the AI,</li>
 <li>if it takes more than a few seconds,</li>
 <li>I'll cut the waiting time from the video</li>
-<li>and read out how long the AI took to respond to the prompt when it completes;</li>
+<li>and read out how long it took when it completes;</li>
 </ul></li>
-<li>RESPONSE:
+</ul>
+</div>
+</div>
+<div id="outline-container-org81407c6" class="outline-2">
+<h2 id="org81407c6"><span class="section-number-2">10.</span> Response</h2>
+<div class="outline-text-2" id="text-10">
+<p>
+<a href="#orgdc39e75">Top</a>
+</p>
 <ul class="org-ul">
 <li>So for this prompt, the AI took <code>N</code> seconds</li>
-</ul></li>
+</ul>
+<ul class="org-ul">
 <li>and you'll notice the following changes:
 <ul class="org-ul">
-<li>the canvas on the right has been updated with what <i>looks</i> like what I requested in the prompt,</li>
+<li>the canvas on the right has been updated,</li>
 <li>which is a good start;</li>
 </ul></li>
 <li>and in the area underneath the prompt,
@@ -464,125 +485,150 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfc0061d" class="outline-2">
-<h2 id="orgfc0061d"><span class="section-number-2">10.</span> Dashboard</h2>
-<div class="outline-text-2" id="text-10">
+<div id="outline-container-org8b49305" class="outline-2">
+<h2 id="org8b49305"><span class="section-number-2">11.</span> Dashboard</h2>
+<div class="outline-text-2" id="text-11">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>Let's quickly switch to the Claude Console,
 <ul class="org-ul">
 <li>I'll hit Refresh</li>
-<li>and you can see now the amount I have left is $N, so it's gone down by $1C</li>
+<li>and you can see now the amount I have left is $N,</li>
+<li>so it's gone down by around $0.01C</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org46a5837" class="outline-2">
-<h2 id="org46a5837"><span class="section-number-2">11.</span> Scene Editor</h2>
-<div class="outline-text-2" id="text-11">
+<div id="outline-container-orgf7aec8f" class="outline-2">
+<h2 id="orgf7aec8f"><span class="section-number-2">12.</span> Back to Scene Editor: validate response</h2>
+<div class="outline-text-2" id="text-12">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
-<li>Now let's go back to the Scene Editor;
+<li>Now let's go back to the Scene Editor,
 <ul class="org-ul">
-<li>While it looks like it's worked, if you recall,
-<ul class="org-ul">
-<li>I asked for certain relationships to be included,</li>
-<li>so let's see if the AI understood my request;</li>
+<li>and check that the Ai has successfully understood everything I asked for;</li>
 </ul></li>
-<li>I'll start by selecting the rectangle;
+<li>"Create a 500x300 rectangle &#x2026;"
 <ul class="org-ul">
-<li>If I drag any of the handles,</li>
-<li>we can see that the circles always stay fixed to the corners</li>
-<li>So that requirement has been met.</li>
+<li>If I select the rectangle
+<ul class="org-ul">
+<li>and drag any of the handles,</li>
+<li>we can see that the circles always stay fixed to the corners,</li>
+<li>So that's working</li>
 </ul></li>
-<li>If I now select the top-left circle and update its radius,
+</ul></li>
+<li>"the radius of all other circles &#x2026;"
 <ul class="org-ul">
+<li>So if I select the top-left circle,
+<ul class="org-ul">
+<li>and update its radius,</li>
 <li>the radii of the three remaining circles all update accordingly</li>
-<li>So that requirement has also been met.</li>
+<li>So that's also working</li>
 </ul></li>
-<li>The colors all look muted,
+</ul></li>
+<li>"provide a different muted &#x2026;"
 <ul class="org-ul">
-<li>and the line thickness of all shapes appears to be 10px.</li>
-</ul></li>
-</ul></li>
-<li>Now let's see if the animations and the UI elements have been added;
+<li>The colors of all shapes are muted;
 <ul class="org-ul">
-<li>to check those,
+<li>and the line thickness appears to be around 10;</li>
+</ul></li>
+</ul></li>
+<li>"Create the following animations: &#x2026;"
+<ul class="org-ul">
+<li>the 1st and 2nd animations are to rotate the rectangle 90deg cw and acw respectively</li>
+<li>the 3rd and 4th animations are to increase and decrease the radius of the top-left circle by 100 respectively</li>
+</ul></li>
+<li>Before we confirm this, I'll read out the last part of the prompt:</li>
+<li>"Provide the following UI elements: &#x2026;"</li>
+<li>To see if the animations and the UI elements have been added;
 <ul class="org-ul">
 <li>I'll scroll down here,</li>
 <li>and click on the Preview button to take us to the Preview screen;</li>
 </ul></li>
 <li>This is how our users will interact with what we've created;</li>
-</ul></li>
-<li>And you can see that on the left hand side there's a control panel with a number of buttons which look like what I asked for in the prompt;
+<li>And you can see that on the left hand side there's a control panel with a number of buttons and sliders which look like what I asked for in the prompt;
 <ul class="org-ul">
-<li>but let's see if they actually work;</li>
-<li>[Test buttons]</li>
+<li>so let's see if they actually work;</li>
+<li>TESTS
+<ul class="org-ul">
+<li>sliders</li>
+<li>Reset</li>
+<li>Anim buttons</li>
 </ul></li>
-<li>This means that both the animations and the UI buttons I requested in the prompt to trigger those animations are working</li>
+</ul></li>
+<li>So the animations,
+<ul class="org-ul">
+<li>the UI buttons to trigger those animations,</li>
+<li>and the sliders that I requested in the prompt are all working</li>
+</ul></li>
 <li>Now I'll Exit the Preview</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgde8216f" class="outline-2">
-<h2 id="orgde8216f"><span class="section-number-2">12.</span> Preview, Accept, Reject buttons</h2>
-<div class="outline-text-2" id="text-12">
+<div id="outline-container-org5bdcbc3" class="outline-2">
+<h2 id="org5bdcbc3"><span class="section-number-2">13.</span> Preview, Accept, Reject buttons</h2>
+<div class="outline-text-2" id="text-13">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
-<li>Coming back to the buttons below the prompt textbox,
+<li>Coming back to the buttons below the prompt,
 <ul class="org-ul">
 <li>we also have Accept and Reject
 <ul class="org-ul">
 <li>and Undo Changes; demo</li>
 </ul></li>
 </ul></li>
-<li>Undo Changes just resets the editor to the original AI response</li>
-<li>I'm really happy with the AI response,
+<li>Undo Changes just resets the editor back to the original AI response</li>
+<li>Since I'm happy with what the AI has generated;
 <ul class="org-ul">
-<li>so I'll click on Accept</li>
+<li>I'll click on Accept to accept the changes</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org51fa9a0" class="outline-2">
-<h2 id="org51fa9a0"><span class="section-number-2">13.</span> Prompt History</h2>
-<div class="outline-text-2" id="text-13">
+<div id="outline-container-org7f3dfba" class="outline-2">
+<h2 id="org7f3dfba"><span class="section-number-2">14.</span> Prompt History</h2>
+<div class="outline-text-2" id="text-14">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now if I click on the History tab here
 <ul class="org-ul">
-<li>we see my original prompt has been saved,</li>
-<li>together with a set of Update Commands</li>
-<li>which describe what the AI generated;</li>
+<li>we see the original prompt text,</li>
+<li>the date and time it was submitted,</li>
+<li>and underneath that there's a set of Update Commands;</li>
+<li>which describe what the AI generated in response to the prompt;</li>
 </ul></li>
+<li>These are commands which the Entmorph Scene Editor uses to update the scene;</li>
 <li>Starting at the top,
 <ul class="org-ul">
 <li>it's created 5 objects, a rectangle and four circles</li>
-<li>below that it's also created seven <code>:follow-attr</code> constraints
+<li>below that it's created seven <code>:follow-attr</code> constraints
 <ul class="org-ul">
-<li>the first four fix each circle a different corner of the rectangle</li>
+<li>the first four fix each circle to a different corner of the rectangle</li>
 <li>and the remaining three connect each of the circles' radii to the radius of the top-left circle</li>
 </ul></li>
 <li>below the constraints, we have four "Create animation" commands,
 <ul class="org-ul">
 <li>and you can see the AI has given each animation a unique name</li>
 </ul></li>
-<li>and finally at the bottom there's an "Add UI controls" command which defines the UI, including the buttons that trigger the various animations</li>
+<li>and finally at the bottom there are two "Add UI controls" commands, which define the UI we saw;</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org995e904" class="outline-2">
-<h2 id="org995e904"><span class="section-number-2">14.</span> Scene changes</h2>
-<div class="outline-text-2" id="text-14">
+<div id="outline-container-orge7c744c" class="outline-2">
+<h2 id="orge7c744c"><span class="section-number-2">15.</span> Scene changes and Editing</h2>
+<div class="outline-text-2" id="text-15">
+<p>
+<a href="#orgdc39e75">Top</a>
+</p>
 <ul class="org-ul">
 <li>We can see this in more detail if I click on Scene
 <ul class="org-ul">
@@ -596,118 +642,291 @@
 </ul></li>
 <li>What is really interesting about this is that without even using the word "constraint" anywhere in my prompt,
 <ul class="org-ul">
-<li>the AI still worked out from my requirements that it need to create a set of constraints</li>
-<li>and it's managed to create all the correct ones</li>
+<li>the AI still worked out from my requirements that it needed to create these exact constraints</li>
+<li>and of course created all the correct ones</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org8620613" class="outline-2">
-<h2 id="org8620613"><span class="section-number-2">15.</span> Prompt 2: Single Pulley</h2>
-<div class="outline-text-2" id="text-15">
-<p>
-<a href="#orgc36226e">Top</a>
-</p>
-<ul class="org-ul">
-<li>Now let's try a slightly more advanced prompt
-<ul class="org-ul">
-<li>this time one that features interactivity</li>
-</ul></li>
-</ul>
-</div>
-</div>
-<div id="outline-container-org6c1515d" class="outline-2">
-<h2 id="org6c1515d"><span class="section-number-2">16.</span> Prompt 3: Multi Pulley</h2>
+<div id="outline-container-org1e85e0a" class="outline-2">
+<h2 id="org1e85e0a"><span class="section-number-2">16.</span> Prompt 2: Multi Pulley</h2>
 <div class="outline-text-2" id="text-16">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
+<ul class="org-ul">
+<li>I'll now clear the scene so I can submit the next prompt</li>
+<li>Now let's try something slightly different;
+<ul class="org-ul">
+<li>this time I'm going to request a diagram that let's you interact with it directly;</li>
+<li>[Tab to Prompt doc]</li>
+<li>Paste prompt, submit</li>
+<li>This took N seconds</li>
+<li>Dashboard: has gone down by $0.01</li>
+</ul></li>
+<li>Read out prompt,
+<ul class="org-ul">
+<li>confirm colours etc.</li>
+</ul></li>
+<li>Preview
+<ul class="org-ul">
+<li>now to test the interactivity, I'll click on Preview</li>
+<li>Pull down</li>
+<li>Push back up</li>
+</ul></li>
+<li>Exit Preview</li>
+<li>Reject</li>
+</ul>
 </div>
 </div>
-<div id="outline-container-orgd46c311" class="outline-2">
-<h2 id="orgd46c311"><span class="section-number-2">17.</span> Prompt 4: With Animations and UI</h2>
+<div id="outline-container-org9cba4cf" class="outline-2">
+<h2 id="org9cba4cf"><span class="section-number-2">17.</span> Prompt 3: Graph</h2>
 <div class="outline-text-2" id="text-17">
-<p>
-<a href="#orgc36226e">Top</a>
-</p>
+<ul class="org-ul">
+<li>Now let's try plotting some equations;</li>
+<li>Copy -&gt; Paste</li>
+<li>Submit</li>
+<li>This took N seconds</li>
+<li>Dashboard</li>
+<li>Scene Editor</li>
+<li>[Check prompt against response]</li>
+<li>This time we have a set of axes,
+<ul class="org-ul">
+<li>together with a nubmer of equations plotted</li>
+</ul></li>
+<li>Again I'll read out the prompt to make sure the response is correct;</li>
+<li>Structure looks good, now let's preview it</li>
+<li>Preview
+<ul class="org-ul">
+<li>On the left we have controls for updating both the coefficients and the equations themselves</li>
+<li>I'll just play with the coefficients</li>
+</ul></li>
+<li>All coefficients are working correctly;</li>
+<li>If we scroll down to the equations,
+<ul class="org-ul">
+<li>we can update the stroke color and thickness</li>
+</ul></li>
+<li>And let's try Zoom and Pan</li>
+<li>Exit Preview</li>
+</ul>
 </div>
 </div>
-<div id="outline-container-orgc1f8583" class="outline-2">
-<h2 id="orgc1f8583"><span class="section-number-2">18.</span> Different Models e.g. Haiku vs Sonnet</h2>
+<div id="outline-container-org6de7d62" class="outline-2">
+<h2 id="org6de7d62"><span class="section-number-2">18.</span> Expert Knowledge</h2>
 <div class="outline-text-2" id="text-18">
-<p>
-<a href="#orgc36226e">Top</a>
-</p>
 <ul class="org-ul">
-<li>Source: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></li>
-<li>If we look at the pricing page for Anthropic (on most AI Providers have similar price models at similar price points), we can see there are four main families of model:
+<li>The Scene Editor has been designed so that you don't need any expert knowledge to use it.</li>
+<li>However, if you do take the time to learn about its capabilities,
 <ul class="org-ul">
-<li>Fable</li>
-<li>Opus</li>
-<li>Sonnet</li>
-<li>and Haiku</li>
+<li>you can write much better,</li>
+<li>more precise prompts,</li>
+<li>which will help to minimize hallucinations,</li>
+<li>as well as reduce the number of tokens you use
+<ul class="org-ul">
+<li>and hence save you money in the process;</li>
 </ul></li>
-<li>When I first started building the AI component for the Scene editor,
-<ul class="org-ul">
-<li>an earlier version of Sonnet was the best available model,</li>
-<li>and this and the latest version of Opus at the time were the only models I could get to work with the scene editor;</li>
-</ul></li>
-<li>Both of these models have much higher versions now, so they should in theory be even more powerful than the versions I was developing with at the start;</li>
-<li>The one thing I couldn't do at the time was get Haiku to work very well with the scene Editor;</li>
-<li>There's no need to use the latest and greatest Anthropic models</li>
-<li>In fact, I strongly recommend you stick with Haiku as your default,
-<ul class="org-ul">
-<li>and only if it fails consistently (try it a couple of times)</li>
-<li>then move on to using Sonnet</li>
-<li>Remember: Sonnet costs 20 times the price of Haiku!</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb5f873d" class="outline-2">
-<h2 id="orgb5f873d"><span class="section-number-2">19.</span> (LATER)Prompt Caching</h2>
+<div id="outline-container-orga9b8b41" class="outline-2">
+<h2 id="orga9b8b41"><span class="section-number-2">19.</span> End of Prompts</h2>
 <div class="outline-text-2" id="text-19">
 <p>
-<a href="#orgc36226e">Top</a>
+That concludes the demonstration of different prompts;
+There are obviously a lot more things you can create with the Entmorph Scene Editor now, and you should check the various demo videos for ideas and inspiration;
+There are also a lot more things to come, such as mechanics, electronics, data visualization, charts, and a game engine to name but a few things; these may even be in place by the time you've watched this video, so please keep checking back;
+</p>
+</div>
+</div>
+<div id="outline-container-org48bde3a" class="outline-2">
+<h2 id="org48bde3a"><span class="section-number-2">20.</span> Different Models e.g. Haiku vs Sonnet</h2>
+<div class="outline-text-2" id="text-20">
+<p>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
-<li>Because Entmorph uses an AI feature called <code>prompt caching</code>, your first request in any 5 minute period should cost around 10 times as much as all requests after that;
+<li>I now want to talk a little bit about the different Ai models that are available;</li>
+<li>If we look at the Model dropdown underneath the prompt,</li>
+<li>By default Claude Haiku 5.5 is selected,
 <ul class="org-ul">
-<li>and as long as you keep sending prompts to the AI within 5 minutes, all subsequent requests should be a lot cheaper</li>
+<li>but we also have the option to select Claude Sonnet 5.5</li>
+<li>What's the difference?</li>
+</ul></li>
+<li>If we look at the Model Pricing page on Anthropic's website:
+<ul class="org-ul">
+<li>Source: <a href="https://platform.claude.com/docs/en/about-claude/pricing">https://platform.claude.com/docs/en/about-claude/pricing</a></li>
+<li>we can see there are four main families of model,</li>
+<li>and in theory,
+<ul class="org-ul">
+<li>they're listed in order of most powerful to least powerful:</li>
+</ul></li>
+<li>so we have:
+<ul class="org-ul">
+<li>Fable, which is the most powerful,</li>
+<li>Opus</li>
+<li>Sonnet</li>
+<li>and Haiku, which is the least powerful</li>
+</ul></li>
+</ul></li>
+<li>If you look at the prices in the second column,
+<ul class="org-ul">
+<li>Haiku also happens to be the least expensive model to use,
+<ul class="org-ul">
+<li>by a long shot,</li>
+<li>costing 10 cents per MTok, or million tokens,</li>
+</ul></li>
+<li>whereas Fable is $8 for the same amount, or 80 times the price of Haiku!</li>
+</ul></li>
+<li>What exactly is token?
+<ul class="org-ul">
+<li>Very briefly:
+<ul class="org-ul">
+<li>the AI charges you for the text you send (this is Input tokens)</li>
+<li>and it also charges you for the text it generates (this is Output tokens)</li>
+<li>the more the text, the greater the number of tokens;</li>
+<li>and on average, Output tokens cost 5 times the price of the same number of Input tokens for a given model;</li>
+</ul></li>
+</ul></li>
+<li>How do you choose which model to use?</li>
+<li>I would recommend you stick with Haiku as a default,
+<ul class="org-ul">
+<li>and you should find it works for quite a lot of things;</li>
+</ul></li>
+<li>If Haiku fails once,
+<ul class="org-ul">
+<li>try it a second time,</li>
+<li>it might succeed</li>
+</ul></li>
+<li>If it fails for your prompt more than 2 or 3 times,
+<ul class="org-ul">
+<li>then switch to using Sonnet</li>
+<li>and that should work for most things;</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0374e1f" class="outline-2">
-<h2 id="org0374e1f"><span class="section-number-2">20.</span> Prompt then Edit</h2>
-<div class="outline-text-2" id="text-20">
-<p>
-<a href="#orgc36226e">Top</a>
-anything you can do in the editor you can ask the AI to do for you; so it'll help if you spend a little bit of time getting to know the editor, what you can create, and this will save you a lot of time and of course money when it comes to writing your AI prompts
-</p>
-</div>
-</div>
-<div id="outline-container-orgee5ccf1" class="outline-2">
-<h2 id="orgee5ccf1"><span class="section-number-2">21.</span> Remarks</h2>
+<div id="outline-container-org8a3f94b" class="outline-2">
+<h2 id="org8a3f94b"><span class="section-number-2">21.</span> Prompt Caching</h2>
 <div class="outline-text-2" id="text-21">
 <p>
-<a href="#orgc36226e">Top</a>
+<a href="#orgdc39e75">Top</a>
 </p>
 <ul class="org-ul">
-<li>Prompt Caching - the first hit will cost the most</li>
-<li>Haiku should be the default; only use Sonnet if it doesn't work with Haiku;</li>
-<li>As I said earlier, you could do everything the AI has generated if you become skilled at using the Scene Editor, which I already am because of course I wrote it; but even though I can, it can take me may 5-30 minutes to do create a something; whereas here I've just put in a prompt and come up with a result within a few seconds. This might have taken me a minute, and so far so good we haven't had any hallucinations;</li>
-<li>If you've ever tried to use an app builder which gets an LLM to generate all the code for the app, you'll notice that it usually takes several minutes for the round trip; here it only took us 10seconds</li>
-<li>Entmorph philosophy: if you know how to use the Scene Editor, you can ask the LLM to generate the initial scene, then you can edit it yourself, especially if it is a small change, by going to any of the editors (demo this if possible)</li>
+<li>One more thing I should explain to you:</li>
+<li>Each time you send a prompt to the AI,
+<ul class="org-ul">
+<li>Entmorph includes a set of background instructions</li>
+<li>explaining how the AI should process your prompt</li>
+<li>to generate commands which Entmorph can then use to build your scene;</li>
+</ul></li>
+<li>Since Entmorph sends quite a lot of instructions,
+<ul class="org-ul">
+<li>this counts as a large number of Input tokens and would normally become a very expensive operation if you had to send it with every request;</li>
+</ul></li>
+<li>However, Entmorph uses a feature called Prompt Caching,
+<ul class="org-ul">
+<li>which works as follows;</li>
+</ul></li>
+<li>The first time you send a prompt to the AI, 
+<ul class="org-ul">
+<li>the AI stores those background intructions</li>
+<li>and you're charged the full cost of the instructions
+<ul class="org-ul">
+<li>plus the cost of your prompt;</li>
+</ul></li>
+</ul></li>
+<li>If you then send another prompt within 5 minutes of the last prompt,
+<ul class="org-ul">
+<li>you should be charged around 1/10th of the price of for the Background Instructions as you were in teh first prompt;</li>
+<li>and as long as you keep doing this within 5 minutes of the last prompt,</li>
+<li>you'll keep paying this discounted price rather than the full price of reading all the background instructions;</li>
+</ul></li>
+<li>So for example if your first prompt costs 5 cents,
+<ul class="org-ul">
+<li>each subsequent prompt you send within 5 minutes should cost around half a cent</li>
+</ul></li>
+<li>Prompt Caching can only be used for text which doesn't change,
+<ul class="org-ul">
+<li>so this means we can't cache your user prompt,</li>
+<li>because that should be different from request to request;</li>
+</ul></li>
+<li>I should point out that if you switch models even with 5 minutes,
+<ul class="org-ul">
+<li>the prompt caching you had with the first model won't work with the new model,</li>
+<li>and you'll have to start prompt caching again with the second model</li>
+</ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgc0444fe" class="outline-2">
-<h2 id="orgc0444fe"><span class="section-number-2">22.</span> Deprecated</h2>
+<div id="outline-container-org008a1de" class="outline-2">
+<h2 id="org008a1de"><span class="section-number-2">22.</span> Entmorph vs Alternatives</h2>
+<div class="outline-text-2" id="text-22">
+<ul class="org-ul">
+<li>Now you can create everything you've seen in this video
+<ul class="org-ul">
+<li>either by coding it yourself,
+<ul class="org-ul">
+<li>using an AI coding assistant,</li>
+</ul></li>
+<li>or a so-called "vide coding" or app-building platform;</li>
+</ul></li>
+<li>But the problems with using any of the other AI solutions are:
+<ul class="org-ul">
+<li>anything which generates code needs to be built,
+<ul class="org-ul">
+<li>and this can take several minutes for each prompt;</li>
+</ul></li>
+<li>they tend to use the latest and greatest AI models
+<ul class="org-ul">
+<li>which as we've seen also cost the most;</li>
+</ul></li>
+<li>they can also suffer from hallucinations because they ask the AI to generate all the code for them;</li>
+<li>and of course as your code keeps growing in size,
+<ul class="org-ul">
+<li>as you send it to the AI, the number of input tokens you're charged for will increase, as will the cost;</li>
+</ul></li>
+</ul></li>
+<li>So to create any of the apps we've seen today from scratch will almost definitely cost you a lot more than 1-2 cents, and will take considerably longer;</li>
+<li>Whereas using Entmorph:
+<ul class="org-ul">
+<li>the response times for the AI to come back to us have been very small</li>
+<li>everything we've created today has been completely correct the first time</li>
+<li>and as we saw earlier, we managed to build all the apps featured in this video using Haiku 5.5,
+<ul class="org-ul">
+<li>the lowest cost model that Anthropic offers</li>
+</ul></li>
+</ul></li>
+<li>Entmorph can get away with this because rather than asking the AI to write all the code from scratch,
+<ul class="org-ul">
+<li>it instead asks the AI to translate the user prompt into data,</li>
+<li>which Entmorph then takes and uses to generate the code for your app;</li>
+</ul></li>
+<li>So it's Entmorph and not the AI which does the majority of the work;
+<ul class="org-ul">
+<li>and this greatly reduces hallucanations and many other bugs;</li>
+<li>it let's us use the lowest cost Anthropic model</li>
+<li>and the result is more accurate, very low cost apps</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0259abe" class="outline-2">
+<h2 id="org0259abe"><span class="section-number-2">23.</span> Conclusion</h2>
+<div class="outline-text-2" id="text-23">
+<ul class="org-ul">
+<li>So that's everything.</li>
+<li>Thanks for making it this far, and I hope enjoyed this video.</li>
+<li>You can test the Entmorph Scene Editor's AI capabilities yourself by creating an account at entmorph.com and following the instructions at the start of this video.</li>
+<li>Please share with anyone who might be interested in trying out the Entmorph Scene Editor's AI features</li>
+<li>Check out the Youtube channel for more videos.</li>
+<li>Thanks for watching.</li>
+</ul>
+</div>
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-12 Sat 16:45</p>
+<p class="date">Created: 2026-12-20 Sun 01:12</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>

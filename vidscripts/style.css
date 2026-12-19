@@ -5395,12 +5395,14 @@ img.frame {
     border-radius: 10px;
 }
 
+/* For column which contains top-controls (tools)
+ * and canvas
+ */
 .scene-editor .top-controls-canvas-container {
     flex:          0 0 70%;
     display:       flex;
     flex-flow:     column nowrap;
 }
-
 
 .scene-editor .constraint-desc {
     /* min-height prevents jerkiness when different length descriptions */
@@ -5416,6 +5418,25 @@ img.frame {
     column-gap:    0.4em;
     padding:       0.4em 0.5em;
     margin-bottom: 0.3em;
+}
+
+.function-graph-attrs-section {
+    --sub-properties-bg: #c3d5cd;
+    
+}
+
+.function-graph-attrs-section .label {
+    font-weight:   bold;
+    background:    #EEEEEE;
+    padding:       0.2em 0.4em;
+    border-radius: 6px 6px 0 0;
+}
+
+.function-graph-attrs-section .child {
+    margin-bottom: 0.7em;
+}
+.function-graph-attrs-section .child input:is([type="text"],[type="number"]) {
+    width: 100%;
 }
 
 .buttons-grid {
