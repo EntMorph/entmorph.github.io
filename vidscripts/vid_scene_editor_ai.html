@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-20 Sun 17:37 -->
+<!-- 2026-12-20 Sun 20:31 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Entmorph: Scene Editor AI Walkthrough</title>
@@ -202,40 +202,41 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5dd8852">1. Pre-requisites</a></li>
-<li><a href="#org8f3a7e1">2. Introduction</a></li>
-<li><a href="#org4f8d904">3. Start</a></li>
-<li><a href="#org72190eb">4. AI Prompt</a></li>
-<li><a href="#orgf7d0f21">5. Disclaimer</a></li>
-<li><a href="#orgd73f335">6. Enter LLM API Key</a></li>
-<li><a href="#orgf9367c6">7. Prompt 1: rect + circles + anims + UI</a></li>
-<li><a href="#orge0cd627">8. Check AI Dashboard</a></li>
-<li><a href="#orgfe68435">9. Submit Prompt</a></li>
-<li><a href="#org4e01ef1">10. Response</a></li>
-<li><a href="#org1ddfdd0">11. Dashboard</a></li>
-<li><a href="#org75378ca">12. Back to Scene Editor: validate response</a></li>
-<li><a href="#org87a7538">13. Preview Conclusion</a></li>
-<li><a href="#org889c419">14. Preview, Accept, Reject buttons</a></li>
-<li><a href="#org2299e54">15. Prompt History</a></li>
-<li><a href="#orgffcfabf">16. Scene changes and Editing</a></li>
-<li><a href="#org8d8551b">17. Prompt 2: Multi Pulley</a></li>
-<li><a href="#orge901871">18. Scene Editor</a></li>
-<li><a href="#orgded68d6">19. Prompt 3: Graph</a></li>
-<li><a href="#org4f660f0">20. Expert Knowledge</a></li>
-<li><a href="#org7798520">21. End of Prompts</a></li>
-<li><a href="#org901dc6d">22. Different Models e.g. Haiku vs Sonnet</a></li>
-<li><a href="#org49b302d">23. Prompt Caching</a></li>
-<li><a href="#org6659e2b">24. Entmorph vs Alternatives</a></li>
-<li><a href="#org2bfab25">25. Conclusion</a></li>
+<li><a href="#org4713f89">1. Pre-requisites</a></li>
+<li><a href="#org4c305d1">2. Introduction</a></li>
+<li><a href="#orgb5ea41f">3. Start</a></li>
+<li><a href="#org26a7dea">4. AI Prompt</a></li>
+<li><a href="#org1cb25ef">5. Disclaimer</a></li>
+<li><a href="#org5536f80">6. Enter LLM API Key</a></li>
+<li><a href="#org72ba074">7. Prompt 1: rect + circles + anims + UI</a></li>
+<li><a href="#org2a01076">8. Check AI Dashboard</a></li>
+<li><a href="#orgc0dcd9d">9. Submit Prompt</a></li>
+<li><a href="#org7388e44">10. Response</a></li>
+<li><a href="#org16834f1">11. Dashboard</a></li>
+<li><a href="#orgdfed33a">12. Back to Scene Editor: validate response</a></li>
+<li><a href="#org41ecaea">13. Preview Conclusion</a></li>
+<li><a href="#org2976f92">14. Preview, Accept, Reject buttons</a></li>
+<li><a href="#org49ee1d2">15. Prompt History</a></li>
+<li><a href="#org2c085a5">16. Scene changes and Editing</a></li>
+<li><a href="#org098f298">17. Prompt 2: Multi Pulley</a></li>
+<li><a href="#org7bc522c">18. Scene Editor</a></li>
+<li><a href="#org13bdd07">19. Prompt 3: Graph</a></li>
+<li><a href="#org695765d">20. Expert Knowledge</a></li>
+<li><a href="#orge74bd2f">21. End of Prompts</a></li>
+<li><a href="#orgc2a8dd0">22. Different Models e.g. Haiku vs Sonnet</a></li>
+<li><a href="#org6999216">23. Prompt Caching</a></li>
+<li><a href="#orgf2f19b1">24. Entmorph vs Alternatives</a></li>
+<li><a href="#orgdf19d3e">25. Other advantages of using Entmorph</a></li>
+<li><a href="#org14b8d50">26. Conclusion</a></li>
 </ul>
 </div>
 </div>
 <p>
 <a href="./index.html">Index</a>
-<a id="orgc8c5853"></a>
+<a id="org81951a3"></a>
 </p>
-<div id="outline-container-org5dd8852" class="outline-2">
-<h2 id="org5dd8852"><span class="section-number-2">1.</span> Pre-requisites</h2>
+<div id="outline-container-org4713f89" class="outline-2">
+<h2 id="org4713f89"><span class="section-number-2">1.</span> Pre-requisites</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
 <li>Delete Adventures in AI project</li>
@@ -252,11 +253,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org8f3a7e1" class="outline-2">
-<h2 id="org8f3a7e1"><span class="section-number-2">2.</span> Introduction</h2>
+<div id="outline-container-org4c305d1" class="outline-2">
+<h2 id="org4c305d1"><span class="section-number-2">2.</span> Introduction</h2>
 <div class="outline-text-2" id="text-2">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Hi, I'm Ali Hussein, creator of Entmorph,
@@ -273,11 +274,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org4f8d904" class="outline-2">
-<h2 id="org4f8d904"><span class="section-number-2">3.</span> Start</h2>
+<div id="outline-container-orgb5ea41f" class="outline-2">
+<h2 id="orgb5ea41f"><span class="section-number-2">3.</span> Start</h2>
 <div class="outline-text-2" id="text-3">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>I've already logged into my Entmorph account</li>
@@ -294,11 +295,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org72190eb" class="outline-2">
-<h2 id="org72190eb"><span class="section-number-2">4.</span> AI Prompt</h2>
+<div id="outline-container-org26a7dea" class="outline-2">
+<h2 id="org26a7dea"><span class="section-number-2">4.</span> AI Prompt</h2>
 <div class="outline-text-2" id="text-4">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll start by clicking on the Ai Prompt tab;</li>
@@ -338,11 +339,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf7d0f21" class="outline-2">
-<h2 id="orgf7d0f21"><span class="section-number-2">5.</span> Disclaimer</h2>
+<div id="outline-container-org1cb25ef" class="outline-2">
+<h2 id="org1cb25ef"><span class="section-number-2">5.</span> Disclaimer</h2>
 <div class="outline-text-2" id="text-5">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now let's go to the Disclaimer screen</li>
@@ -355,11 +356,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd73f335" class="outline-2">
-<h2 id="orgd73f335"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
+<div id="outline-container-org5536f80" class="outline-2">
+<h2 id="org5536f80"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
 <div class="outline-text-2" id="text-6">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>On the next page,
@@ -375,11 +376,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf9367c6" class="outline-2">
-<h2 id="orgf9367c6"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
+<div id="outline-container-org72ba074" class="outline-2">
+<h2 id="org72ba074"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
 <div class="outline-text-2" id="text-7">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now we're finally at the Prompt</li>
@@ -412,11 +413,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge0cd627" class="outline-2">
-<h2 id="orge0cd627"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
+<div id="outline-container-org2a01076" class="outline-2">
+<h2 id="org2a01076"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
 <div class="outline-text-2" id="text-8">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Just before I submit the prompt,
@@ -442,11 +443,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfe68435" class="outline-2">
-<h2 id="orgfe68435"><span class="section-number-2">9.</span> Submit Prompt</h2>
+<div id="outline-container-orgc0dcd9d" class="outline-2">
+<h2 id="orgc0dcd9d"><span class="section-number-2">9.</span> Submit Prompt</h2>
 <div class="outline-text-2" id="text-9">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll go back to the Scene Editor
@@ -467,11 +468,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org4e01ef1" class="outline-2">
-<h2 id="org4e01ef1"><span class="section-number-2">10.</span> Response</h2>
+<div id="outline-container-org7388e44" class="outline-2">
+<h2 id="org7388e44"><span class="section-number-2">10.</span> Response</h2>
 <div class="outline-text-2" id="text-10">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>So for this prompt, the AI took <code>N</code> seconds
@@ -492,11 +493,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org1ddfdd0" class="outline-2">
-<h2 id="org1ddfdd0"><span class="section-number-2">11.</span> Dashboard</h2>
+<div id="outline-container-org16834f1" class="outline-2">
+<h2 id="org16834f1"><span class="section-number-2">11.</span> Dashboard</h2>
 <div class="outline-text-2" id="text-11">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Let's quickly switch to the Claude Console,
@@ -510,11 +511,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org75378ca" class="outline-2">
-<h2 id="org75378ca"><span class="section-number-2">12.</span> Back to Scene Editor: validate response</h2>
+<div id="outline-container-orgdfed33a" class="outline-2">
+<h2 id="orgdfed33a"><span class="section-number-2">12.</span> Back to Scene Editor: validate response</h2>
 <div class="outline-text-2" id="text-12">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now let's go back to the Scene Editor,
@@ -572,11 +573,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org87a7538" class="outline-2">
-<h2 id="org87a7538"><span class="section-number-2">13.</span> Preview Conclusion</h2>
+<div id="outline-container-org41ecaea" class="outline-2">
+<h2 id="org41ecaea"><span class="section-number-2">13.</span> Preview Conclusion</h2>
 <div class="outline-text-2" id="text-13">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>So the animations,
@@ -588,11 +589,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org889c419" class="outline-2">
-<h2 id="org889c419"><span class="section-number-2">14.</span> Preview, Accept, Reject buttons</h2>
+<div id="outline-container-org2976f92" class="outline-2">
+<h2 id="org2976f92"><span class="section-number-2">14.</span> Preview, Accept, Reject buttons</h2>
 <div class="outline-text-2" id="text-14">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Coming back to the buttons below the prompt,
@@ -610,11 +611,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org2299e54" class="outline-2">
-<h2 id="org2299e54"><span class="section-number-2">15.</span> Prompt History</h2>
+<div id="outline-container-org49ee1d2" class="outline-2">
+<h2 id="org49ee1d2"><span class="section-number-2">15.</span> Prompt History</h2>
 <div class="outline-text-2" id="text-15">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now if I click on the History tab here
@@ -649,11 +650,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgffcfabf" class="outline-2">
-<h2 id="orgffcfabf"><span class="section-number-2">16.</span> Scene changes and Editing</h2>
+<div id="outline-container-org2c085a5" class="outline-2">
+<h2 id="org2c085a5"><span class="section-number-2">16.</span> Scene changes and Editing</h2>
 <div class="outline-text-2" id="text-16">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>We can see this in more detail if I click on Scene
@@ -686,11 +687,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org8d8551b" class="outline-2">
-<h2 id="org8d8551b"><span class="section-number-2">17.</span> Prompt 2: Multi Pulley</h2>
+<div id="outline-container-org098f298" class="outline-2">
+<h2 id="org098f298"><span class="section-number-2">17.</span> Prompt 2: Multi Pulley</h2>
 <div class="outline-text-2" id="text-17">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll now clear the scene so I can submit the next prompt</li>
@@ -733,8 +734,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge901871" class="outline-2">
-<h2 id="orge901871"><span class="section-number-2">18.</span> Scene Editor</h2>
+<div id="outline-container-org7bc522c" class="outline-2">
+<h2 id="org7bc522c"><span class="section-number-2">18.</span> Scene Editor</h2>
 <div class="outline-text-2" id="text-18">
 <ul class="org-ul">
 <li>If we go back to the Scene tab,
@@ -749,8 +750,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgded68d6" class="outline-2">
-<h2 id="orgded68d6"><span class="section-number-2">19.</span> Prompt 3: Graph</h2>
+<div id="outline-container-org13bdd07" class="outline-2">
+<h2 id="org13bdd07"><span class="section-number-2">19.</span> Prompt 3: Graph</h2>
 <div class="outline-text-2" id="text-19">
 <ul class="org-ul">
 <li>Clear Scene</li>
@@ -794,8 +795,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org4f660f0" class="outline-2">
-<h2 id="org4f660f0"><span class="section-number-2">20.</span> Expert Knowledge</h2>
+<div id="outline-container-org695765d" class="outline-2">
+<h2 id="org695765d"><span class="section-number-2">20.</span> Expert Knowledge</h2>
 <div class="outline-text-2" id="text-20">
 <ul class="org-ul">
 <li>The Scene Editor has been designed so that you don't need any expert knowledge to use it.</li>
@@ -812,8 +813,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org7798520" class="outline-2">
-<h2 id="org7798520"><span class="section-number-2">21.</span> End of Prompts</h2>
+<div id="outline-container-orge74bd2f" class="outline-2">
+<h2 id="orge74bd2f"><span class="section-number-2">21.</span> End of Prompts</h2>
 <div class="outline-text-2" id="text-21">
 <ul class="org-ul">
 <li>There are of course a lot more things you can create with the Entmorph Scene Editor,
@@ -833,11 +834,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org901dc6d" class="outline-2">
-<h2 id="org901dc6d"><span class="section-number-2">22.</span> Different Models e.g. Haiku vs Sonnet</h2>
+<div id="outline-container-orgc2a8dd0" class="outline-2">
+<h2 id="orgc2a8dd0"><span class="section-number-2">22.</span> Different Models e.g. Haiku vs Sonnet</h2>
 <div class="outline-text-2" id="text-22">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>I now want to talk a little bit about the different Ai models that are available;</li>
@@ -914,11 +915,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org49b302d" class="outline-2">
-<h2 id="org49b302d"><span class="section-number-2">23.</span> Prompt Caching</h2>
+<div id="outline-container-org6999216" class="outline-2">
+<h2 id="org6999216"><span class="section-number-2">23.</span> Prompt Caching</h2>
 <div class="outline-text-2" id="text-23">
 <p>
-<a href="#orgc8c5853">Top</a>
+<a href="#org81951a3">Top</a>
 </p>
 <ul class="org-ul">
 <li>[Switch to PPT]</li>
@@ -984,66 +985,116 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org6659e2b" class="outline-2">
-<h2 id="org6659e2b"><span class="section-number-2">24.</span> Entmorph vs Alternatives</h2>
+<div id="outline-container-orgf2f19b1" class="outline-2">
+<h2 id="orgf2f19b1"><span class="section-number-2">24.</span> Entmorph vs Alternatives</h2>
 <div class="outline-text-2" id="text-24">
+<p>
+<a href="#org81951a3">Top</a>
+</p>
 <ul class="org-ul">
 <li>Now you can create everything you've seen in this video
 <ul class="org-ul">
 <li>either by coding it yourself,
 <ul class="org-ul">
-<li>using an AI coding assistant,</li>
+<li>using for example an AI coding assistant,</li>
 </ul></li>
 <li>or by using a so-called "vibe-coding" or app-building platform;</li>
 </ul></li>
-<li>But there are a number of problems with using any of the other AI solutions:</li>
-<li>Firstly, they work by asking the AI to generate code for the app you want to build, and this introduces a number of problems:
+<li>But there are a number of problems with using these other AI solutions,
 <ul class="org-ul">
-<li>code needs to be built to create your app,
-<ul class="org-ul">
-<li>so each prompt you submit can take up to a few minutes before you get a response;</li>
+<li>because they tend to work by asking the AI to generate most of the code for the app you want to build;</li>
 </ul></li>
+<li>[Slide: Prompt process with Data (code)</li>
+<li>If we look at the diagram for submitting each prompt to the AI where the AI has to generate code,
+<ul class="org-ul">
+<li>again we have Instructions, Data and Prompt;</li>
+<li>Generally the Instructions are much smaller than what Entmorph is sending,
+<ul class="org-ul">
+<li>and because these don't change,</li>
+<li>they can take advantage of Prompt Caching;</li>
+</ul></li>
+<li>However the Data sent, which in this case is the code needed to create any of the apps we've seen today,
+<ul class="org-ul">
+<li>is much, much larger than the Data that Entmorph passes to the AI for the same app;</li>
+</ul></li>
+<li>and this can grow very quickly with each response,</li>
+<li>[Forward 2,3,4 slides]</li>
+<li>resulting in an increase in the number of Input Tokens,</li>
+<li>and of course cost;</li>
+</ul></li>
+<li>And because the Code changes with each request,
+<ul class="org-ul">
+<li>these platforms can't use Prompt Caching to cache the code;</li>
+<li>If you recall Prompt Caching can only be used for parts of the prompt which don't change from request to request;</li>
+</ul></li>
+<li>[Slide: Code-Generating AI Solutions]
+<ul class="org-ul">
 <li>the more code you ask an AI to generate,
 <ul class="org-ul">
 <li>the more it costs,</li>
-<li>and the greater the chance that the AI will hallucinate;</li>
+<li>but also the greater the chance that the AI will hallucinate;</li>
+</ul></li>
+<li>another problem is code needs to be built to create your app,
+<ul class="org-ul">
+<li>and this can easily take a few minutes,</li>
+<li>thereby increasing prompt response times;</li>
 </ul></li>
 <li>Also, code generation usually requires the latest and greatest AI models,
 <ul class="org-ul">
 <li>which as we've seen also cost the most;</li>
 </ul></li>
 </ul></li>
-<li>So to create any of the apps we've seen today from scratch will almost definitely cost you a lot more than 1-2 cents, and will take considerably longer;</li>
-<li>Whereas using Entmorph:
+<li>So to create any of the apps we've seen today from scratch will almost definitely cost you a lot more than 1 or 2 cents, and will take considerably longer,
+<ul class="org-ul">
+<li>because the AI has to do a lot more work;</li>
+</ul></li>
+<li>[Slide: Entmorph Scene Editor]</li>
+<li>Whereas with Entmorph:
 <ul class="org-ul">
 <li>the response times for the AI to come back to us have been very small</li>
 <li>everything we've created today has been completely correct the first time,
 <ul class="org-ul">
-<li>so we've greatly reduced the possibility of hallucinations</li>
+<li>so we've greatly reduced the possibility of hallucinations (there haven't been any in this video at all)</li>
 </ul></li>
 <li>and as we saw earlier, we managed to build all the apps featured in this video using Claude Haiku 5.5,
 <ul class="org-ul">
 <li>the lowest cost model that Anthropic offers</li>
 </ul></li>
 </ul></li>
-<li>Entmorph can get away with this because rather than asking the AI to write most of the code from scratch,
+<li>Entmorph can do this because rather than asking the AI to write most of the code from scratch,
 <ul class="org-ul">
+<li>as other platforms do,</li>
 <li>it instead asks the AI to translate the user prompt into data;</li>
 <li>which Entmorph then takes and uses to generate your app;</li>
 </ul></li>
 <li>This data is considerably smaller than the code which an AI would otherwise have to generate to create the same app from scratch;</li>
 <li>So it's Entmorph and not the AI which does the majority of the work;</li>
-<li>Another major advantage of using Entmorph is that you can share your scenes with other users,
+</ul>
+</div>
+</div>
+<div id="outline-container-orgdf19d3e" class="outline-2">
+<h2 id="orgdf19d3e"><span class="section-number-2">25.</span> Other advantages of using Entmorph</h2>
+<div class="outline-text-2" id="text-25">
 <ul class="org-ul">
-<li>and you can import whole scenes or parts of scenes that others have created into your own scenes;</li>
+<li>Other advantages of using Entmorph include:
+<ul class="org-ul">
+<li>the Scene Editor,
+<ul class="org-ul">
+<li>which allows you to edit any aspect of what the AI generates for you;</li>
+<li>in fact, you can create everything many things in the Scene Editor even without using Ai if you spend a little bit of time getting to know it;</li>
+</ul></li>
+<li>the ability to Save your Scene and share it with others</li>
 <li>this is also a great way of learning how to build things;</li>
 </ul></li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org2bfab25" class="outline-2">
-<h2 id="org2bfab25"><span class="section-number-2">25.</span> Conclusion</h2>
-<div class="outline-text-2" id="text-25">
+<div id="outline-container-org14b8d50" class="outline-2">
+<h2 id="org14b8d50"><span class="section-number-2">26.</span> Conclusion</h2>
+<div class="outline-text-2" id="text-26">
+<p>
+<a href="#org81951a3">Top</a>
+</p>
 <ul class="org-ul">
 <li>So that's everything.</li>
 <li>Thanks for sticking with me until the end, and I hope enjoyed this video.</li>
@@ -1056,7 +1107,7 @@
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-20 Sun 17:37</p>
+<p class="date">Created: 2026-12-20 Sun 20:31</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
