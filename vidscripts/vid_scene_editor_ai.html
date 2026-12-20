@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-20 Sun 17:27 -->
+<!-- 2026-12-20 Sun 17:37 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Entmorph: Scene Editor AI Walkthrough</title>
@@ -202,42 +202,44 @@
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb68258c">1. Pre-requisites</a></li>
-<li><a href="#orgce50bc5">2. Introduction</a></li>
-<li><a href="#org1890a35">3. Start</a></li>
-<li><a href="#org30a2348">4. AI Prompt</a></li>
-<li><a href="#orga5e0de9">5. Disclaimer</a></li>
-<li><a href="#orge9c9e03">6. Enter LLM API Key</a></li>
-<li><a href="#orgea96626">7. Prompt 1: rect + circles + anims + UI</a></li>
-<li><a href="#org1e72e57">8. Check AI Dashboard</a></li>
-<li><a href="#org3db58d0">9. Submit Prompt</a></li>
-<li><a href="#orgbc24af2">10. Response</a></li>
-<li><a href="#org029c2d3">11. Dashboard</a></li>
-<li><a href="#orgfd8cbc5">12. Back to Scene Editor: validate response</a></li>
-<li><a href="#orgfd71cbf">13. Preview Conclusion</a></li>
-<li><a href="#orgcfae335">14. Preview, Accept, Reject buttons</a></li>
-<li><a href="#orgb7e7970">15. Prompt History</a></li>
-<li><a href="#orge648366">16. Scene changes and Editing</a></li>
-<li><a href="#org803de79">17. Prompt 2: Multi Pulley</a></li>
-<li><a href="#orgdde0491">18. Scene Editor</a></li>
-<li><a href="#org6acdd66">19. Prompt 3: Graph</a></li>
-<li><a href="#orgffa6ae1">20. Expert Knowledge</a></li>
-<li><a href="#org76dfa74">21. End of Prompts</a></li>
-<li><a href="#org9b9ebb1">22. Different Models e.g. Haiku vs Sonnet</a></li>
-<li><a href="#orgf97ddc5">23. Prompt Caching</a></li>
-<li><a href="#orgd1dbf41">24. Entmorph vs Alternatives</a></li>
-<li><a href="#orge58bc87">25. Conclusion</a></li>
+<li><a href="#org5dd8852">1. Pre-requisites</a></li>
+<li><a href="#org8f3a7e1">2. Introduction</a></li>
+<li><a href="#org4f8d904">3. Start</a></li>
+<li><a href="#org72190eb">4. AI Prompt</a></li>
+<li><a href="#orgf7d0f21">5. Disclaimer</a></li>
+<li><a href="#orgd73f335">6. Enter LLM API Key</a></li>
+<li><a href="#orgf9367c6">7. Prompt 1: rect + circles + anims + UI</a></li>
+<li><a href="#orge0cd627">8. Check AI Dashboard</a></li>
+<li><a href="#orgfe68435">9. Submit Prompt</a></li>
+<li><a href="#org4e01ef1">10. Response</a></li>
+<li><a href="#org1ddfdd0">11. Dashboard</a></li>
+<li><a href="#org75378ca">12. Back to Scene Editor: validate response</a></li>
+<li><a href="#org87a7538">13. Preview Conclusion</a></li>
+<li><a href="#org889c419">14. Preview, Accept, Reject buttons</a></li>
+<li><a href="#org2299e54">15. Prompt History</a></li>
+<li><a href="#orgffcfabf">16. Scene changes and Editing</a></li>
+<li><a href="#org8d8551b">17. Prompt 2: Multi Pulley</a></li>
+<li><a href="#orge901871">18. Scene Editor</a></li>
+<li><a href="#orgded68d6">19. Prompt 3: Graph</a></li>
+<li><a href="#org4f660f0">20. Expert Knowledge</a></li>
+<li><a href="#org7798520">21. End of Prompts</a></li>
+<li><a href="#org901dc6d">22. Different Models e.g. Haiku vs Sonnet</a></li>
+<li><a href="#org49b302d">23. Prompt Caching</a></li>
+<li><a href="#org6659e2b">24. Entmorph vs Alternatives</a></li>
+<li><a href="#org2bfab25">25. Conclusion</a></li>
 </ul>
 </div>
 </div>
 <p>
 <a href="./index.html">Index</a>
-<a id="orgfb4dba7"></a>
+<a id="orgc8c5853"></a>
 </p>
-<div id="outline-container-orgb68258c" class="outline-2">
-<h2 id="orgb68258c"><span class="section-number-2">1.</span> Pre-requisites</h2>
+<div id="outline-container-org5dd8852" class="outline-2">
+<h2 id="org5dd8852"><span class="section-number-2">1.</span> Pre-requisites</h2>
 <div class="outline-text-2" id="text-1">
 <ul class="org-ul">
+<li>Delete Adventures in AI project</li>
+<li>Rename Scene App Builder to Scene Editor (in DEV tools)</li>
 <li>Open prompts document in: Wordpad</li>
 <li>Copy API key into system clipboard</li>
 <li>Open following tabs in browser
@@ -250,11 +252,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgce50bc5" class="outline-2">
-<h2 id="orgce50bc5"><span class="section-number-2">2.</span> Introduction</h2>
+<div id="outline-container-org8f3a7e1" class="outline-2">
+<h2 id="org8f3a7e1"><span class="section-number-2">2.</span> Introduction</h2>
 <div class="outline-text-2" id="text-2">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Hi, I'm Ali Hussein, creator of Entmorph,
@@ -271,11 +273,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org1890a35" class="outline-2">
-<h2 id="org1890a35"><span class="section-number-2">3.</span> Start</h2>
+<div id="outline-container-org4f8d904" class="outline-2">
+<h2 id="org4f8d904"><span class="section-number-2">3.</span> Start</h2>
 <div class="outline-text-2" id="text-3">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>I've already logged into my Entmorph account</li>
@@ -292,11 +294,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org30a2348" class="outline-2">
-<h2 id="org30a2348"><span class="section-number-2">4.</span> AI Prompt</h2>
+<div id="outline-container-org72190eb" class="outline-2">
+<h2 id="org72190eb"><span class="section-number-2">4.</span> AI Prompt</h2>
 <div class="outline-text-2" id="text-4">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll start by clicking on the Ai Prompt tab;</li>
@@ -336,11 +338,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orga5e0de9" class="outline-2">
-<h2 id="orga5e0de9"><span class="section-number-2">5.</span> Disclaimer</h2>
+<div id="outline-container-orgf7d0f21" class="outline-2">
+<h2 id="orgf7d0f21"><span class="section-number-2">5.</span> Disclaimer</h2>
 <div class="outline-text-2" id="text-5">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now let's go to the Disclaimer screen</li>
@@ -353,11 +355,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge9c9e03" class="outline-2">
-<h2 id="orge9c9e03"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
+<div id="outline-container-orgd73f335" class="outline-2">
+<h2 id="orgd73f335"><span class="section-number-2">6.</span> Enter LLM API Key</h2>
 <div class="outline-text-2" id="text-6">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>On the next page,
@@ -373,11 +375,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgea96626" class="outline-2">
-<h2 id="orgea96626"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
+<div id="outline-container-orgf9367c6" class="outline-2">
+<h2 id="orgf9367c6"><span class="section-number-2">7.</span> Prompt 1: rect + circles + anims + UI</h2>
 <div class="outline-text-2" id="text-7">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now we're finally at the Prompt</li>
@@ -410,11 +412,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org1e72e57" class="outline-2">
-<h2 id="org1e72e57"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
+<div id="outline-container-orge0cd627" class="outline-2">
+<h2 id="orge0cd627"><span class="section-number-2">8.</span> Check AI Dashboard</h2>
 <div class="outline-text-2" id="text-8">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Just before I submit the prompt,
@@ -440,11 +442,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org3db58d0" class="outline-2">
-<h2 id="org3db58d0"><span class="section-number-2">9.</span> Submit Prompt</h2>
+<div id="outline-container-orgfe68435" class="outline-2">
+<h2 id="orgfe68435"><span class="section-number-2">9.</span> Submit Prompt</h2>
 <div class="outline-text-2" id="text-9">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll go back to the Scene Editor
@@ -465,11 +467,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbc24af2" class="outline-2">
-<h2 id="orgbc24af2"><span class="section-number-2">10.</span> Response</h2>
+<div id="outline-container-org4e01ef1" class="outline-2">
+<h2 id="org4e01ef1"><span class="section-number-2">10.</span> Response</h2>
 <div class="outline-text-2" id="text-10">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>So for this prompt, the AI took <code>N</code> seconds
@@ -490,11 +492,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org029c2d3" class="outline-2">
-<h2 id="org029c2d3"><span class="section-number-2">11.</span> Dashboard</h2>
+<div id="outline-container-org1ddfdd0" class="outline-2">
+<h2 id="org1ddfdd0"><span class="section-number-2">11.</span> Dashboard</h2>
 <div class="outline-text-2" id="text-11">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Let's quickly switch to the Claude Console,
@@ -508,11 +510,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd8cbc5" class="outline-2">
-<h2 id="orgfd8cbc5"><span class="section-number-2">12.</span> Back to Scene Editor: validate response</h2>
+<div id="outline-container-org75378ca" class="outline-2">
+<h2 id="org75378ca"><span class="section-number-2">12.</span> Back to Scene Editor: validate response</h2>
 <div class="outline-text-2" id="text-12">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now let's go back to the Scene Editor,
@@ -570,11 +572,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfd71cbf" class="outline-2">
-<h2 id="orgfd71cbf"><span class="section-number-2">13.</span> Preview Conclusion</h2>
+<div id="outline-container-org87a7538" class="outline-2">
+<h2 id="org87a7538"><span class="section-number-2">13.</span> Preview Conclusion</h2>
 <div class="outline-text-2" id="text-13">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>So the animations,
@@ -586,11 +588,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcfae335" class="outline-2">
-<h2 id="orgcfae335"><span class="section-number-2">14.</span> Preview, Accept, Reject buttons</h2>
+<div id="outline-container-org889c419" class="outline-2">
+<h2 id="org889c419"><span class="section-number-2">14.</span> Preview, Accept, Reject buttons</h2>
 <div class="outline-text-2" id="text-14">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Coming back to the buttons below the prompt,
@@ -608,11 +610,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb7e7970" class="outline-2">
-<h2 id="orgb7e7970"><span class="section-number-2">15.</span> Prompt History</h2>
+<div id="outline-container-org2299e54" class="outline-2">
+<h2 id="org2299e54"><span class="section-number-2">15.</span> Prompt History</h2>
 <div class="outline-text-2" id="text-15">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>Now if I click on the History tab here
@@ -647,11 +649,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge648366" class="outline-2">
-<h2 id="orge648366"><span class="section-number-2">16.</span> Scene changes and Editing</h2>
+<div id="outline-container-orgffcfabf" class="outline-2">
+<h2 id="orgffcfabf"><span class="section-number-2">16.</span> Scene changes and Editing</h2>
 <div class="outline-text-2" id="text-16">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>We can see this in more detail if I click on Scene
@@ -684,11 +686,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org803de79" class="outline-2">
-<h2 id="org803de79"><span class="section-number-2">17.</span> Prompt 2: Multi Pulley</h2>
+<div id="outline-container-org8d8551b" class="outline-2">
+<h2 id="org8d8551b"><span class="section-number-2">17.</span> Prompt 2: Multi Pulley</h2>
 <div class="outline-text-2" id="text-17">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>I'll now clear the scene so I can submit the next prompt</li>
@@ -731,8 +733,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgdde0491" class="outline-2">
-<h2 id="orgdde0491"><span class="section-number-2">18.</span> Scene Editor</h2>
+<div id="outline-container-orge901871" class="outline-2">
+<h2 id="orge901871"><span class="section-number-2">18.</span> Scene Editor</h2>
 <div class="outline-text-2" id="text-18">
 <ul class="org-ul">
 <li>If we go back to the Scene tab,
@@ -747,8 +749,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org6acdd66" class="outline-2">
-<h2 id="org6acdd66"><span class="section-number-2">19.</span> Prompt 3: Graph</h2>
+<div id="outline-container-orgded68d6" class="outline-2">
+<h2 id="orgded68d6"><span class="section-number-2">19.</span> Prompt 3: Graph</h2>
 <div class="outline-text-2" id="text-19">
 <ul class="org-ul">
 <li>Clear Scene</li>
@@ -792,8 +794,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgffa6ae1" class="outline-2">
-<h2 id="orgffa6ae1"><span class="section-number-2">20.</span> Expert Knowledge</h2>
+<div id="outline-container-org4f660f0" class="outline-2">
+<h2 id="org4f660f0"><span class="section-number-2">20.</span> Expert Knowledge</h2>
 <div class="outline-text-2" id="text-20">
 <ul class="org-ul">
 <li>The Scene Editor has been designed so that you don't need any expert knowledge to use it.</li>
@@ -810,8 +812,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org76dfa74" class="outline-2">
-<h2 id="org76dfa74"><span class="section-number-2">21.</span> End of Prompts</h2>
+<div id="outline-container-org7798520" class="outline-2">
+<h2 id="org7798520"><span class="section-number-2">21.</span> End of Prompts</h2>
 <div class="outline-text-2" id="text-21">
 <ul class="org-ul">
 <li>There are of course a lot more things you can create with the Entmorph Scene Editor,
@@ -831,11 +833,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-org9b9ebb1" class="outline-2">
-<h2 id="org9b9ebb1"><span class="section-number-2">22.</span> Different Models e.g. Haiku vs Sonnet</h2>
+<div id="outline-container-org901dc6d" class="outline-2">
+<h2 id="org901dc6d"><span class="section-number-2">22.</span> Different Models e.g. Haiku vs Sonnet</h2>
 <div class="outline-text-2" id="text-22">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>I now want to talk a little bit about the different Ai models that are available;</li>
@@ -912,11 +914,11 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf97ddc5" class="outline-2">
-<h2 id="orgf97ddc5"><span class="section-number-2">23.</span> Prompt Caching</h2>
+<div id="outline-container-org49b302d" class="outline-2">
+<h2 id="org49b302d"><span class="section-number-2">23.</span> Prompt Caching</h2>
 <div class="outline-text-2" id="text-23">
 <p>
-<a href="#orgfb4dba7">Top</a>
+<a href="#orgc8c5853">Top</a>
 </p>
 <ul class="org-ul">
 <li>[Switch to PPT]</li>
@@ -982,8 +984,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd1dbf41" class="outline-2">
-<h2 id="orgd1dbf41"><span class="section-number-2">24.</span> Entmorph vs Alternatives</h2>
+<div id="outline-container-org6659e2b" class="outline-2">
+<h2 id="org6659e2b"><span class="section-number-2">24.</span> Entmorph vs Alternatives</h2>
 <div class="outline-text-2" id="text-24">
 <ul class="org-ul">
 <li>Now you can create everything you've seen in this video
@@ -1039,8 +1041,8 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orge58bc87" class="outline-2">
-<h2 id="orge58bc87"><span class="section-number-2">25.</span> Conclusion</h2>
+<div id="outline-container-org2bfab25" class="outline-2">
+<h2 id="org2bfab25"><span class="section-number-2">25.</span> Conclusion</h2>
 <div class="outline-text-2" id="text-25">
 <ul class="org-ul">
 <li>So that's everything.</li>
@@ -1054,7 +1056,7 @@
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Created: 2026-12-20 Sun 17:27</p>
+<p class="date">Created: 2026-12-20 Sun 17:37</p>
 <p class="validation"><a href="https://validator.w3.org/check?uri=referer">Validate</a></p>
 </div>
 </body>
